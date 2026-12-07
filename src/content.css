@@ -1,0 +1,66 @@
+li.post-item.lsb-filter-row {
+  position: relative;
+  padding-inline-end: 3.25rem !important;
+}
+li.post-item[data-lsb-filter-hidden="true"] { display: none !important; }
+li.post-item > .lsb-filter-hide {
+  position: absolute;
+  inset-inline-end: .45rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: #777d85;
+  font: 24px/1 "Segoe UI", sans-serif;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .12s, background-color .12s;
+  z-index: 1;
+}
+li.post-item:hover > .lsb-filter-hide,
+li.post-item:focus-within > .lsb-filter-hide { opacity: 1; pointer-events: auto; }
+li.post-item > .lsb-filter-hide:hover { color: #b34531; background: #fae7e2; border-color: #efc7bc; }
+li.post-item > .lsb-filter-hide:focus-visible { opacity: 1; outline: 2px solid #22806a; outline-offset: 2px; }
+li.post-item > .lsb-filter-hide:disabled { cursor: progress; opacity: .5; }
+.lsb-filter-notice {
+  position: fixed !important;
+  inset: auto 16px 24px auto !important;
+  max-width: min(440px, calc(100vw - 32px));
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 15px;
+  background: #182b25;
+  color: #fff;
+  border: 1px solid #4b6c5e;
+  border-radius: 10px;
+  box-shadow: 0 6px 24px #0003;
+  z-index: 2147483647;
+  font: 14px/1.5 "Microsoft YaHei", "Segoe UI", sans-serif;
+}
+.lsb-filter-notice > span { min-width: 0; overflow-wrap: anywhere; }
+.lsb-filter-notice > button {
+  flex-shrink: 0;
+  min-height: 32px;
+  border: 1px solid #698475;
+  border-radius: 5px;
+  padding: 4px 9px;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.lsb-filter-notice > button:focus-visible { outline: 2px solid #acedd3; outline-offset: 2px; }
+@media (hover: none) {
+  li.post-item > .lsb-filter-hide { opacity: 1; pointer-events: auto; width: 2.5rem; height: 2.75rem; }
+}
+@media (prefers-color-scheme: dark) {
+  li.post-item > .lsb-filter-hide { color: #aaaeb4; }
+  li.post-item > .lsb-filter-hide:hover { background: #4a2d28; color: #ffc2b3; border-color: #794235; }
+}
+@media (prefers-reduced-motion: reduce) { li.post-item > .lsb-filter-hide { transition: none; } }

@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "帖子收纳 · linux.sb",
+  "version": "1.0.0",
+  "description": "悬停点击 × 隐藏帖子，1–30 天自动恢复，支持一键全部复原。仅本地保存。",
+  "minimum_chrome_version": "120",
+  "permissions": ["alarms"],
+  "host_permissions": ["https://linux.sb/*"],
+  "background": {
+    "service_worker": "src/service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [{
+    "matches": ["https://linux.sb/*"],
+    "js": ["src/content.js"],
+    "css": ["src/content.css"],
+    "run_at": "document_start"
+  }],
+  "action": {
+    "default_title": "帖子收纳：恢复帖子与设置保留天数",
+    "default_popup": "popup.html"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+  }
+}

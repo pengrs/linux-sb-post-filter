@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>帖子收纳</title>
+  <link rel="stylesheet" href="ui.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body class="popup">
+  <header class="brand"><span class="brand-mark" aria-hidden="true">×</span><div><h1>帖子收纳</h1><p>linux.sb · 清爽一点</p></div></header>
+  <main>
+    <section class="overview" aria-label="隐藏状态"><p id="summary">正在读取隐藏记录…</p><p class="muted">隐藏 <strong id="retention-value">—</strong> 天后，帖子自动回来。</p></section>
+    <button id="restore-all" class="primary wide" type="button" disabled>一键恢复全部帖子</button>
+    <button id="open-options" class="secondary wide" type="button">保留天数与隐藏记录 <span aria-hidden="true">↗</span></button>
+    <p id="status" role="status" aria-live="polite"></p>
+  </main>
+  <footer>只影响列表显示，不删除原帖。记录仅保存在本机。</footer>
+</body>
+</html>
