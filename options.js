@@ -1,5 +1,5 @@
-import { validateDays, normalizeTopicId } from './src/policy.js';
-import { callApi, showStatus, formatTime } from './src/ui.js';
+import { validateDays, normalizeTopicId } from './filter/policy.js';
+import { callApi, showStatus, formatTime } from './filter/ui.js';
 
 export async function initOptions(document, api) {
   const input = document.querySelector('#retention-days');

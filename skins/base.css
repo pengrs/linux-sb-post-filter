@@ -1,0 +1,54 @@
+/* ============================================================
+   烧饼社区换肤引擎 · 公共基础层 v1.1
+   性能原则：
+   - 零网络字体（@import 是上版加载慢的主因），全部本地字体栈
+   - 关键帧集中在此，皮肤文件只引用
+   - fx-off 总开关：关闭特效时停粒子/动画/氛围层
+   ============================================================ */
+
+/* ---- 共享关键帧 ---- */
+@keyframes lsbRise {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes lsbPulse {
+  50% { box-shadow: 0 0 10px rgba(255,176,0,.55); }
+}
+@keyframes lsbBlink {
+  50% { opacity: 0; }
+}
+
+/* ---- 特效总开关（popup 控制 html.fx-off）---- */
+html.fx-off body::before,
+html.fx-off body::after { display: none !important; }
+html.fx-off .lsb-fx-canvas { display: none !important; }
+html.fx-off .post-item,
+html.fx-off .top { animation: none !important; transition: none !important; }
+html.fx-off [data-lsb-special] { animation: none !important; }
+
+/* 关闭换肤：一切皮肤元素与氛围层强制清除（防止绿背景残留） */
+html[data-lsb-skin="none"] body::before,
+html[data-lsb-skin="none"] body::after { display: none !important; }
+html[data-lsb-skin="none"] .lsb-statusbar,
+html[data-lsb-skin="none"] .lsb-fx-canvas { display: none !important; }
+html[data-lsb-skin="none"] body { padding-bottom: 0 !important; }
+
+/* ---- 粒子画布层（effects.js 注入）----
+   v1.9.1：z-index -1 —— 位于站点内容之下（html 底色之上），不遮任何图片，
+   不拦截任何交互 */
+html[data-lsb-skin]:not([data-lsb-skin="none"]) .lsb-fx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* v1.9.1：关闭特效时连 html 背景纹理（V1 扫描线 / V2 芝麻点）一并隐藏 */
+html.fx-off { background-image: none !important; }
+
+/* ---- 底部状态栏：v1.8.5 已移除（skin.js 自动清理历史残留节点）---- */
+
+/* 状态栏移除后不再需要底部预留空间 */
+html[data-lsb-skin="none"] .lsb-fx-canvas { display: none !important; }

@@ -1,30 +1,56 @@
 {
   "manifest_version": 3,
-  "name": "帖子收纳 · linux.sb",
-  "version": "1.0.0",
-  "description": "悬停点击 × 隐藏帖子，1–30 天自动恢复，支持一键全部复原。仅本地保存。",
-  "minimum_chrome_version": "120",
-  "permissions": ["alarms"],
-  "host_permissions": ["https://linux.sb/*"],
+  "name": "烧饼社区换肤引擎 LINUX.SB Skin Engine",
+  "version": "1.9.12",
+  "description": "为 linux.sb 提供两套炫酷皮肤（V1 CRT 终端 / V2 烧饼铺子）+ 帖子收纳。v1.8：四枚 UR 称号专属生图徽章 + 逐称号配色，图片灯箱还原原图色彩。",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://linux.sb/*",
+        "http://linux.sb/*"
+      ],
+      "css": [
+        "skins/base.css",
+        "skins/v1.css",
+        "skins/v2.css",
+        "filter/content.css"
+      ],
+      "js": [
+        "content/effects.js",
+        "content/skin.js",
+        "filter/content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
   "background": {
-    "service_worker": "src/service-worker.js",
+    "service_worker": "filter/service-worker.js",
     "type": "module"
   },
-  "content_scripts": [{
-    "matches": ["https://linux.sb/*"],
-    "js": ["src/content.js"],
-    "css": ["src/content.css"],
-    "run_at": "document_start"
-  }],
   "action": {
-    "default_title": "帖子收纳：恢复帖子与设置保留天数",
-    "default_popup": "popup.html"
+    "default_popup": "popup/popup.html",
+    "default_title": "烧饼皮肤切换"
   },
   "options_ui": {
     "page": "options.html",
     "open_in_tab": true
   },
-  "content_security_policy": {
-    "extension_pages": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
-  }
+  "permissions": [
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://linux.sb/*"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "badges/*.svg"
+      ],
+      "matches": [
+        "https://linux.sb/*",
+        "http://linux.sb/*"
+      ]
+    }
+  ]
 }

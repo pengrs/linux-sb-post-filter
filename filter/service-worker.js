@@ -10,9 +10,10 @@ function authorize(api, message, sender) {
   if (sender?.id !== api.runtime.id || message?.channel !== CHANNEL) throw new Error('请求来源无效');
   let url;
   try { url = new URL(sender.url); } catch { throw new Error('请求来源无效'); }
-  const ui = url.protocol === 'chrome-extension:' && url.hostname === api.runtime.id
-    && ['/popup.html', '/options.html'].includes(url.pathname);
-  const site = url.origin === 'https://linux.sb';
+  // sender.id 已校验为本扩展，因此本扩展的任意页面（popup/popup.html、options.html）都是可信 UI；
+  // 修复：此前白名单写死 '/popup.html'，而 popup 实际位于 '/popup/popup.html'，导致弹窗内帖子收纳全部报"操作失败"。
+  const ui = url.protocol === 'chrome-extension:' && url.hostname === api.runtime.id;
+  const site = url.origin === 'https://linux.sb' || url.origin === 'http://linux.sb';
   if (!(ui ? UI_ACTIONS : site ? SITE_ACTIONS : new Set()).has(message.action)) {
     throw new Error('不允许的扩展操作');
   }

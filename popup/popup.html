@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>烧饼皮肤切换</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#101214; --panel:#171a1d; --line:rgba(255,255,255,.09);
+  --text:#e6e9ec; --muted:#8b949c; --amber:#ffb300;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:300px;background:var(--bg);color:var(--text);font-family:"Noto Sans SC",sans-serif;font-size:13px;padding:14px}
+h1{font-size:14px;font-weight:700;letter-spacing:.06em;display:flex;align-items:center;gap:8px;margin-bottom:4px}
+h1 i{width:8px;height:8px;background:var(--amber);border-radius:1px;font-style:normal}
+.sub{color:var(--muted);font-size:11px;margin-bottom:12px}
+.skin{display:flex;align-items:center;gap:10px;width:100%;text-align:left;cursor:pointer;
+  background:var(--panel);border:1px solid var(--line);border-radius:6px;color:var(--text);
+  padding:10px 12px;margin-bottom:8px;transition:border-color .15s,background .15s;font-family:inherit;font-size:13px}
+.skin:hover{border-color:rgba(255,255,255,.22)}
+.skin.active{border-color:var(--amber);background:#1d2125}
+.sw{width:34px;height:34px;border-radius:5px;flex-shrink:0;border:1px solid var(--line);position:relative;overflow:hidden}
+.sw-v1{background:#050807}.sw-v1::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.5) 0 1px,transparent 1px 3px)}
+.sw-v1::after{content:"$_";position:absolute;left:5px;top:3px;color:#4afa7b;font-family:monospace;font-size:12px;text-shadow:0 0 6px rgba(74,250,123,.8)}
+.sw-v2{background:#fff6e9}
+.sw-v2::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;border-radius:50%;background:#f97316;border:2px solid #3e2a1e}
+.sw-v3{background:#101214;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:8px 8px}
+.sw-v3::after{content:"";position:absolute;left:5px;top:12px;width:24px;height:9px;background:#ffb300}
+.sw-off{background:#20242a}.sw-off::after{content:"—";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#8b949c;font-size:14px}
+.name{font-weight:700}
+.name small{display:block;font-weight:400;color:var(--muted);font-size:11px;margin-top:1px}
+.fx{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 12px;cursor:pointer;margin-top:4px}
+.fx input{accent-color:var(--amber);width:15px;height:15px;cursor:pointer}
+.fx span{font-weight:500}
+.fx small{color:var(--muted);font-weight:400;display:block;font-size:11px}
+.foot{margin-top:12px;color:var(--muted);font-size:11px;line-height:1.7}
+kbd{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:0 4px;font-family:monospace;font-size:10px}
+.divider{margin:12px 0 6px;padding-top:10px;border-top:1px solid var(--line);color:var(--muted);font-size:11px;letter-spacing:.04em}
+.filter-box{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.filter-summary{font-size:12px;color:var(--text)}
+.filter-btn{width:100%;text-align:center;cursor:pointer;background:var(--amber);color:var(--bg);border:1px solid var(--amber);border-radius:5px;padding:7px 0;font-size:12px;font-weight:700;font-family:inherit}
+.filter-btn:hover{filter:brightness(1.1)}
+.filter-btn:disabled{opacity:.45;cursor:not-allowed}
+.filter-btn.ghost{background:transparent;color:var(--text);border-color:var(--line)}
+</style>
+</head>
+<body>
+  <h1><i></i>烧饼社区换肤引擎</h1>
+  <div class="sub">LINUX.SB SKIN ENGINE v1.9.12</div>
+
+  <button class="skin" data-skin="v1">
+    <span class="sw sw-v1"></span>
+    <span class="name">V1 CRT 终端<small>磷光绿 · 代码雨 · ASCII 可用率</small></span>
+  </button>
+  <button class="skin" data-skin="v2">
+    <span class="sw sw-v2"></span>
+    <span class="name">V2 烧饼铺子<small>奶油底 · 票券卡 · 芝麻粒漂浮</small></span>
+  </button>
+  <button class="skin" data-skin="off">
+    <span class="sw sw-off"></span>
+    <span class="name">关闭换肤<small>恢复站点原始样式</small></span>
+  </button>
+
+  <label class="fx">
+    <input type="checkbox" id="fx" checked>
+    <span>动态特效<small>粒子 / 入场动画 / 红包脉冲 / 状态栏时钟</small></span>
+  </label>
+
+  <div class="divider">帖子收纳 · 悬停帖子点 × 隐藏</div>
+  <div class="filter-box">
+    <div id="filter-summary" class="filter-summary">正在读取…</div>
+    <button id="filter-restore" class="filter-btn" type="button" disabled>一键全部恢复</button>
+    <button id="filter-options" class="filter-btn ghost" type="button">记录与保留天数</button>
+  </div>
+
+  <div class="foot">切换即时生效，无需刷新。<br>隐藏的帖子 1–30 天后自动恢复，仅保存在本地。</div>
+
+<script src="popup.js"></script>
+</body>
+</html>

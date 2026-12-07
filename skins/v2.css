@@ -1,0 +1,1372 @@
+/* ============================================================
+   V2 · 极繁玩趣 · 烧饼铺子 v1.1
+   - 接管站点变量（黑白切换免疫）
+   - 本地字体栈（展示字用系统圆体回退，不再依赖网络字体）
+   - 修复数字挤压：正文用站点默认字体，数字元素加 tabular-nums
+   ============================================================ */
+
+/* ---------- ① 接管站点 CSS 变量 ---------- */
+html[data-lsb-skin="v2"],
+html[data-lsb-skin="v2"] body {
+  --bg: #fff6e9 !important;
+  --panel: #fffdf8 !important;
+  --line: rgba(62, 42, 30, .28) !important;
+  --line-soft: rgba(62, 42, 30, .12) !important;
+  --text: #3e2a1e !important;
+  --text-muted: #7a5c44 !important;
+  --text-subtle: #9a7f68 !important;
+  --text-disabled: #b8a291 !important;
+  --brand: #f97316 !important;
+  --brand-hover: #ea6c0f !important;
+  --brand-soft: rgba(249, 115, 22, .12) !important;
+  --success: #2f9e6e !important;
+  --success-soft: rgba(47, 158, 110, .14) !important;
+  --danger: #e05252 !important;
+  --danger-soft: rgba(224, 82, 82, .14) !important;
+  --warning: #c98a2d !important;
+  --warning-soft: rgba(201, 138, 45, .14) !important;
+  --info: #3a8fd4 !important;
+  --info-soft: rgba(58, 143, 212, .14) !important;
+  --inverse: #3e2a1e !important;
+  --inverse-text: #fff6e9 !important;
+  --inverse-border: rgba(62, 42, 30, .4) !important;
+  --backdrop: rgba(62, 42, 30, .45) !important;
+  --shadow-base: 0 2px 0 rgba(62, 42, 30, .9) !important;
+  --shadow-medium: 0 4px 0 rgba(62, 42, 30, .9) !important;
+  --focus-ring: 0 0 0 2px rgba(249, 115, 22, .8) !important;
+  --font-mono: Consolas, "Courier New", monospace !important;
+}
+
+/* ---------- ② 字体策略 ---------- */
+html[data-lsb-skin="v2"] {
+  --lsb-crust: #3e2a1e;
+  --lsb-crust-soft: #7a5c44;
+  --lsb-cream: #fff6e9;
+  --lsb-card: #fffdf8;
+  --lsb-toast: #f97316;
+  --lsb-sesame: #c98a2d;
+  --lsb-leaf: #2f9e6e;
+  --lsb-border: rgba(62, 42, 30, .16);
+  --lsb-shadow: 0 4px 0 var(--lsb-crust);
+  /* 展示字：系统圆体回退栈（无网络请求） */
+  --lsb-display: "YouYuan", "幼圆", "Yuanti SC", "Microsoft YaHei UI", sans-serif;
+}
+html[data-lsb-skin="v2"] body {
+  /* v1.9.1：底色与纹理上移到 html（见 ③ 氛围层），body 透明让图片零遮罩 */
+  background: transparent !important;
+  color: var(--lsb-crust) !important;
+}
+html[data-lsb-skin="v2"] ::selection { background: var(--lsb-toast); color: #fff; }
+
+/* 数字元素：tabular + 字号回升（修复挤压） */
+html[data-lsb-skin="v2"] .post-list-stats,
+html[data-lsb-skin="v2"] .post-time,
+html[data-lsb-skin="v2"] .topic-pages,
+html[data-lsb-skin="v2"] .pagination,
+html[data-lsb-skin="v2"] .stats-card,
+html[data-lsb-skin="v2"] .resource_vote-rate {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0 !important;
+}
+html[data-lsb-skin="v2"] .post-list-stats { font-size: 13px !important; }
+
+/* ---------- ③ 氛围层：芝麻点纹理 ----------
+   v1.9.1：不再用覆盖层（原 body::before fixed 全屏，实际绘制在内容之上，
+   图片像蒙了层遮罩）。纹理直接作为 html 的 background-image——
+   机制上只可能出现在空白区域，永不遮盖图片与内容。 */
+html[data-lsb-skin="v2"] {
+  background-color: #fff6e9 !important;
+  background-image:
+    radial-gradient(rgba(62,42,30,.06) 1.4px, transparent 1.5px),
+    radial-gradient(rgba(201,138,45,.09) 1px, transparent 1.2px) !important;
+  background-size: 26px 26px, 17px 17px !important;
+  background-position: 0 0, 9px 13px !important;
+  background-attachment: fixed !important;
+}
+
+/* ---------- ④ 顶栏：店铺招牌 ---------- */
+html[data-lsb-skin="v2"] .top {
+  background: var(--lsb-cream) !important;
+  border-bottom: 2px solid var(--lsb-crust) !important;
+  box-shadow: 0 3px 0 var(--lsb-crust);
+}
+html[data-lsb-skin="v2"] .top .bar { background: transparent !important; }
+html[data-lsb-skin="v2"] .brand-full,
+html[data-lsb-skin="v2"] .brand-mobile {
+  font-family: var(--lsb-display) !important;
+  font-size: 20px !important;
+  background: var(--lsb-toast) !important;
+  color: #fff !important;
+  padding: 2px 14px !important;
+  border-radius: 999px !important;
+  transform: rotate(-2deg);
+  display: inline-block;
+  box-shadow: 0 3px 0 var(--lsb-crust);
+}
+html[data-lsb-skin="v2"] .forum-nav a,
+html[data-lsb-skin="v2"] .forum-nav button,
+html[data-lsb-skin="v2"] .bar-left-actions a {
+  font-weight: 700 !important;
+  color: var(--lsb-crust) !important;
+  background: var(--lsb-card) !important;
+  border: 2px solid var(--lsb-crust) !important;
+  border-radius: 999px !important;
+  padding: 4px 12px !important;
+  margin: 0 3px !important;
+  box-shadow: 0 2px 0 var(--lsb-crust);
+  transition: transform .16s cubic-bezier(.16,1,.3,1), background .16s;
+}
+html[data-lsb-skin="v2"] .forum-nav a:hover {
+  transform: rotate(-2deg) scale(1.06);
+  background: var(--lsb-sesame) !important;
+  color: #fff !important;
+}
+html[data-lsb-skin="v2"] .search-page-fake-input {
+  background: var(--lsb-card) !important;
+  border: 2px solid var(--lsb-crust) !important;
+  border-radius: 999px !important;
+  color: var(--lsb-crust-soft) !important;
+  box-shadow: 0 2px 0 var(--lsb-crust);
+}
+html[data-lsb-skin="v2"] .top .avatar-img,
+html[data-lsb-skin="v2"] .top img[class*="avatar"] {
+  border: 2px solid var(--lsb-crust) !important;
+  border-radius: 50% !important;
+}
+html[data-lsb-skin="v2"] .top [class*="badge"], html[data-lsb-skin="v2"] .top [class*="dot"] {
+  background: var(--lsb-toast) !important;
+  border: 1.5px solid var(--lsb-crust) !important;
+  color: #fff !important;
+  border-radius: 999px !important;
+}
+
+/* ---------- ⑤ 左侧导航 / 卡片 ---------- */
+html[data-lsb-skin="v2"] .forum-enhancements-left-fixed { background: transparent !important; }
+html[data-lsb-skin="v2"] .forum-enhancements-left-navigation a { color: var(--lsb-crust) !important; font-weight: 700 !important; border-radius: 999px !important; }
+html[data-lsb-skin="v2"] .forum-enhancements-left-navigation a:hover { background: var(--lsb-card) !important; color: var(--lsb-toast) !important; }
+html[data-lsb-skin="v2"] .forum-enhancements-left-count { background: var(--lsb-toast) !important; color: #fff !important; border-radius: 999px !important; font-size: 11px !important; }
+html[data-lsb-skin="v2"] .card,
+html[data-lsb-skin="v2"] .quick-card {
+  background: var(--lsb-card) !important;
+  border: 2px solid var(--lsb-crust) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--lsb-shadow) !important;
+}
+html[data-lsb-skin="v2"] .quick-title { font-family: var(--lsb-display) !important; color: var(--lsb-crust) !important; font-size: 16px !important; }
+html[data-lsb-skin="v2"] .quick-links a { color: var(--lsb-crust) !important; font-weight: 500; }
+html[data-lsb-skin="v2"] .quick-links a:hover { color: var(--lsb-toast) !important; }
+
+/* ---------- ⑥ 过滤条：点单签 ---------- */
+html[data-lsb-skin="v2"] .topic-toolbar { border-bottom: 0 !important; }
+html[data-lsb-skin="v2"] .tab-bar a,
+html[data-lsb-skin="v2"] .tab-bar button {
+  font-weight: 700 !important;
+  color: var(--lsb-crust) !important;
+  background: var(--lsb-card) !important;
+  border: 2px solid var(--lsb-crust) !important;
+  border-radius: 999px !important;
+  box-shadow: 0 2px 0 var(--lsb-crust) !important;
+  transition: transform .16s;
+}
+html[data-lsb-skin="v2"] .tab-bar a:hover { transform: translateY(-2px); }
+html[data-lsb-skin="v2"] .tab-bar a.is-active,
+html[data-lsb-skin="v2"] .tab-bar .active,
+html[data-lsb-skin="v2"] .tab-bar [aria-selected="true"],
+html[data-lsb-skin="v2"] .tab-bar [class*="active"] {
+  background: var(--lsb-crust) !important;
+  color: var(--lsb-cream) !important;
+  box-shadow: none !important;
+  transform: translateY(1px);
+}
+
+/* ---------- ⑦ 帖子流：烧饼票券 ---------- */
+html[data-lsb-skin="v2"] .post-item {
+  background: var(--lsb-card) !important;
+  border: 2px solid var(--lsb-crust) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--lsb-shadow) !important;
+  margin-bottom: 14px !important;
+  transition: transform .2s cubic-bezier(.16,1,.3,1);
+}
+html[data-lsb-skin="v2"] .post-item:hover { transform: translateY(-3px) rotate(-.4deg); }
+html[data-lsb-skin="v2"] .post-title { color: var(--lsb-crust) !important; font-weight: 700 !important; }
+html[data-lsb-skin="v2"] .post-title:hover { color: var(--lsb-toast) !important; }
+html[data-lsb-skin="v2"] .post-item .post-title[style] { color: var(--lsb-crust) !important; }
+html[data-lsb-skin="v2"] .post-item a.post-title:visited,
+html[data-lsb-skin="v2"] .post-item[class*="visited"] a.post-title { color: var(--lsb-crust-soft) !important; }
+html[data-lsb-skin="v2"] .post-meta,
+html[data-lsb-skin="v2"] .post-meta a { color: var(--lsb-crust-soft) !important; font-size: 12.5px !important; }
+html[data-lsb-skin="v2"] .post-forum-badge {
+  background: var(--lsb-sesame) !important;
+  color: #fff !important;
+  border: 2px solid var(--lsb-crust) !important;
+  border-radius: 999px !important;
+  font-weight: 700 !important;
+}
+html[data-lsb-skin="v2"] .post-list-stats { color: var(--lsb-crust-soft) !important; }
+html[data-lsb-skin="v2"] .post-list-stats b { color: var(--lsb-toast) !important; }
+html[data-lsb-skin="v2"] .post-avatar .avatar-img { border-radius: 50% !important; border: 2px solid var(--lsb-crust) !important; }
+html[data-lsb-skin="v2"] .topic-badge {
+  font-family: var(--lsb-display) !important;
+  background: var(--lsb-crust) !important;
+  color: var(--lsb-cream) !important;
+  border-radius: 999px !important;
+  transform: rotate(3deg);
+  box-shadow: 0 2px 0 var(--lsb-crust);
+}
+/* 特殊帖贴纸（JS 标注） */
+html[data-lsb-skin="v2"] .post-item[data-lsb-special] .post-title::after {
+  font-family: var(--lsb-display);
+  font-size: 12px; color: #fff;
+  border: 2px solid var(--lsb-crust);
+  border-radius: 999px; padding: 1px 10px;
+  margin-left: 10px; display: inline-block;
+  transform: rotate(4deg); vertical-align: 2px;
+  box-shadow: 0 2px 0 var(--lsb-crust);
+}
+html[data-lsb-skin="v2"] .post-item[data-lsb-special="redpacket"] .post-title::after { content: "红包"; background: var(--lsb-toast); }
+html[data-lsb-skin="v2"] .post-item[data-lsb-special="lottery"] .post-title::after { content: "抽奖"; background: var(--lsb-leaf); }
+html[data-lsb-skin="v2"] .post-item[data-lsb-special="card"] .post-title::after { content: "发卡"; background: var(--lsb-sesame); }
+html[data-lsb-skin="v2"] .post-item[data-lsb-special="prime"] .post-title::after { content: "优选"; background: var(--lsb-crust); }
+html[data-lsb-skin="v2"] .red-packet-title-status {
+  font-family: var(--lsb-display) !important;
+  background: var(--lsb-toast) !important;
+  color: #fff !important;
+  border: 2px solid var(--lsb-crust) !important;
+  border-radius: 999px !important;
+}
+html[data-lsb-skin="v2"] .red-packet-title-status.is-ended { background: var(--lsb-crust-soft) !important; }
+html[data-lsb-skin="v2"] .resource_vote-rate {
+  font-weight: 700 !important;
+  border: 2px solid var(--lsb-crust) !important;
+  border-radius: 999px !important;
+  background: var(--lsb-leaf) !important;
+  color: #fff !important;
+}
+html[data-lsb-skin="v2"] .resource_vote-rate-medium { background: var(--lsb-sesame) !important; }
+html[data-lsb-skin="v2"] .resource_vote-rate-low { background: var(--lsb-toast) !important; }
+html[data-lsb-skin="v2"] .poll-vote-badge {
+  background: var(--lsb-leaf) !important; color: #fff !important;
+  border: 2px solid var(--lsb-crust) !important; border-radius: 999px !important;
+}
+
+/* ---------- ⑧ 帖子详情页 ---------- */
+html[data-lsb-skin="v2"] .post-entry {
+  background: var(--lsb-card) !important;
+  border: 2px solid var(--lsb-crust) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--lsb-shadow) !important;
+  margin-bottom: 14px !important;
+}
+html[data-lsb-skin="v2"] .post-entry.post-highlight { border-color: var(--lsb-toast) !important; }
+html[data-lsb-skin="v2"] .post-head { border-bottom: 2px dashed var(--lsb-border) !important; }
+html[data-lsb-skin="v2"] .post-info a,
+html[data-lsb-skin="v2"] .post-title.post-author { color: var(--lsb-crust) !important; font-weight: 700 !important; }
+html[data-lsb-skin="v2"] .post-time { color: var(--lsb-crust-soft) !important; }
+html[data-lsb-skin="v2"] .post-content,
+html[data-lsb-skin="v2"] .post-readability-content,
+html[data-lsb-skin="v2"] .nb-editor-post-content { color: var(--lsb-crust) !important; line-height: 1.85; }
+html[data-lsb-skin="v2"] .post-content a { color: var(--lsb-toast) !important; font-weight: 700; }
+html[data-lsb-skin="v2"] .post-content code,
+html[data-lsb-skin="v2"] .post-content pre {
+  background: var(--lsb-cream) !important;
+  border: 1.5px solid var(--lsb-border) !important;
+  border-radius: 10px !important;
+  color: var(--lsb-crust) !important;
+}
+html[data-lsb-skin="v2"] .post-content blockquote {
+  border-left: 4px solid var(--lsb-sesame) !important;
+  background: var(--lsb-cream) !important;
+  border-radius: 10px !important;
+}
+html[data-lsb-skin="v2"] .node-topic-tag {
+  background: var(--lsb-card) !important;
+  color: var(--lsb-crust) !important;
+  border: 1.5px solid var(--lsb-crust) !important;
+  border-radius: 999px !important;
+  font-weight: 700 !important;
+}
+html[data-lsb-skin="v2"] .donate-entry { color: var(--lsb-toast) !important; font-weight: 700; }
+html[data-lsb-skin="v2"] .post-signature-content { color: var(--lsb-crust-soft) !important; border-top: 2px dashed var(--lsb-border) !important; }
+html[data-lsb-skin="v2"] .reply-panel,
+html[data-lsb-skin="v2"] .app-experience-replybar {
+  background: var(--lsb-card) !important;
+  border: 2px solid var(--lsb-crust) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--lsb-shadow) !important;
+}
+html[data-lsb-skin="v2"] .reply-panel textarea,
+html[data-lsb-skin="v2"] .reply-panel [contenteditable],
+html[data-lsb-skin="v2"] [class*="nb-editor"] textarea,
+html[data-lsb-skin="v2"] [class*="nb-editor"] [contenteditable] {
+  background: var(--lsb-cream) !important;
+  color: var(--lsb-crust) !important;
+  border: 1.5px solid var(--lsb-border) !important;
+  border-radius: 12px !important;
+}
+html[data-lsb-skin="v2"] .reply-login-box {
+  background: var(--lsb-cream) !important;
+  border: 2px dashed var(--lsb-crust) !important;
+  border-radius: 14px !important;
+  color: var(--lsb-crust-soft) !important;
+}
+
+/* ---------- ⑨ 按钮 / 输入 ---------- */
+html[data-lsb-skin="v2"] .btn {
+  border-radius: 999px !important;
+  font-weight: 700 !important;
+  background: var(--lsb-card) !important;
+  color: var(--lsb-crust) !important;
+  border: 2px solid var(--lsb-crust) !important;
+  box-shadow: 0 2px 0 var(--lsb-crust) !important;
+}
+html[data-lsb-skin="v2"] .btn:hover { transform: translateY(-2px); background: var(--lsb-sesame) !important; color: #fff !important; }
+html[data-lsb-skin="v2"] .btn-primary { background: var(--lsb-toast) !important; color: #fff !important; }
+html[data-lsb-skin="v2"] input[type="text"],
+html[data-lsb-skin="v2"] input[type="search"],
+html[data-lsb-skin="v2"] textarea,
+html[data-lsb-skin="v2"] select {
+  background: var(--lsb-cream) !important;
+  color: var(--lsb-crust) !important;
+  border: 1.5px solid var(--lsb-crust) !important;
+  border-radius: 12px !important;
+}
+
+/* ---------- ⑩ 右侧栏 ---------- */
+html[data-lsb-skin="v2"] .user-name { color: var(--lsb-crust) !important; font-weight: 700; }
+html[data-lsb-skin="v2"] .user-rank,
+html[data-lsb-skin="v2"] .user-uid-badge-group-name { font-family: var(--lsb-display) !important; color: var(--lsb-toast) !important; }
+html[data-lsb-skin="v2"] .user-avatar-big .avatar-img,
+html[data-lsb-skin="v2"] .visitor-avatar .avatar-img { border-radius: 50% !important; border: 2px solid var(--lsb-crust) !important; }
+html[data-lsb-skin="v2"] .stats-card [class*="num"], html[data-lsb-skin="v2"] .stats-card b { color: var(--lsb-toast) !important; font-weight: 700; }
+html[data-lsb-skin="v2"] .sidebar-promotions-card img {
+  border-radius: 12px !important;
+  /* v1.9.0：广告位图片去掉任何蒙罩感（站点暗色模式会给位图压 brightness(.92)） */
+  filter: none !important;
+  opacity: 1 !important;
+}
+html[data-lsb-skin="v2"] .daily_star_avatar .avatar-img { border: 2px solid var(--lsb-crust) !important; border-radius: 50% !important; }
+
+/* ---------- v1.9.5：全站图片去减光 ----------
+   站点暗色模式会给全部位图压 brightness(.92)（含右侧广告位），
+   v2 是奶油亮色主题，减光毫无意义还让图片发暗。
+   全局清掉 filter，仅保留"防剧透模糊图"的 blur（last 覆盖）。 */
+html[data-lsb-skin="v2"] img {
+  filter: none !important;
+}
+html[data-lsb-skin="v2"] .nb-editor-post-content img[data-nb-editor-image-blur]:not([data-nb-editor-image-revealed]) {
+  filter: brightness(1) var(--nb-editor-blur-filter, blur(12px)) !important;
+}
+/* 广告容器若用 opacity 压暗（按类名匹配 ads/advert/promot），图片恢复原始不透明度 */
+html[data-lsb-skin="v2"] :is([class*="ads"], [class*="advert"], [class*="promot"]) img {
+  opacity: 1 !important;
+}
+
+/* ---------- ⑪ 分页 / 弹窗 / Toast / 页脚 / 移动端 ---------- */
+html[data-lsb-skin="v2"] .pagination a,
+html[data-lsb-skin="v2"] .pagination button,
+html[data-lsb-skin="v2"] .pagination span {
+  background: var(--lsb-card) !important;
+  border: 2px solid var(--lsb-crust) !important;
+  border-radius: 999px !important;
+  color: var(--lsb-crust) !important;
+  font-weight: 700 !important;
+}
+html[data-lsb-skin="v2"] .pagination .current,
+html[data-lsb-skin="v2"] .pagination [class*="active"] { background: var(--lsb-toast) !important; color: #fff !important; }
+html[data-lsb-skin="v2"] .modal-backdrop { background: var(--backdrop) !important; }
+html[data-lsb-skin="v2"] .modal-panel,
+html[data-lsb-skin="v2"] .color-scheme-modal-dialog,
+html[data-lsb-skin="v2"] .forum-more-panel,
+html[data-lsb-skin="v2"] .mobile-menu-drawer {
+  background: var(--lsb-card) !important;
+  border: 2px solid var(--lsb-crust) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 10px 0 var(--lsb-crust) !important;
+  color: var(--lsb-crust) !important;
+}
+html[data-lsb-skin="v2"] .modal-head { font-family: var(--lsb-display) !important; border-bottom: 2px dashed var(--lsb-border) !important; }
+html[data-lsb-skin="v2"] .toast { background: var(--lsb-crust) !important; color: var(--lsb-cream) !important; border-radius: 999px !important; }
+html[data-lsb-skin="v2"] .footer { background: transparent !important; color: var(--lsb-crust-soft) !important; border-top: 2px dashed var(--lsb-border) !important; }
+html[data-lsb-skin="v2"] .app-experience-tabbar { background: var(--lsb-card) !important; border-top: 2px solid var(--lsb-crust) !important; }
+html[data-lsb-skin="v2"] .app-experience-tab.is-active { color: var(--lsb-toast) !important; }
+
+/* ---------- ⑫ 状态栏（V2 奶油配色） ---------- */
+html[data-lsb-skin="v2"] .lsb-statusbar {
+  background: var(--lsb-card);
+  border-top-color: var(--lsb-crust);
+  color: var(--lsb-crust-soft);
+  font-family: "Microsoft YaHei UI", sans-serif;
+}
+html[data-lsb-skin="v2"] .lsb-statusbar b { color: var(--lsb-toast); font-weight: 700; }
+html[data-lsb-skin="v2"] .lsb-statusbar .lsb-sb-cursor { background: var(--lsb-toast); }
+
+/* ---------- ⑬ 布局兜底 / 焦点 / 动效 ---------- */
+html[data-lsb-skin="v2"] main.wrap,
+html[data-lsb-skin="v2"] .forum-layout,
+html[data-lsb-skin="v2"] .forum-main,
+html[data-lsb-skin="v2"] .main-panel,
+html[data-lsb-skin="v2"] .forum-enhancements-page-content,
+html[data-lsb-skin="v2"] .post-content-after,
+html[data-lsb-skin="v2"] .post-content-stats { background: transparent !important; }
+html[data-lsb-skin="v2"] a:focus-visible,
+html[data-lsb-skin="v2"] button:focus-visible { outline: 3px solid var(--lsb-toast); outline-offset: 2px; border-radius: 4px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-lsb-skin="v2"] .post-item { animation: lsbRise .45s cubic-bezier(.16,1,.3,1) both; }
+  html[data-lsb-skin="v2"] .post-item:nth-child(2) { animation-delay: .06s; }
+  html[data-lsb-skin="v2"] .post-item:nth-child(3) { animation-delay: .12s; }
+  html[data-lsb-skin="v2"] .post-item:nth-child(4) { animation-delay: .18s; }
+  html[data-lsb-skin="v2"] .post-item:nth-child(5) { animation-delay: .24s; }
+  html[data-lsb-skin="v2"] .post-item:nth-child(n+6) { animation-delay: .3s; }
+  html[data-lsb-skin="v2"] .post-item[data-lsb-special="redpacket"] .post-title::after { animation: lsbPulse 2.6s ease-in-out infinite; }
+}
+
+/* ============================================================
+   v1.2 修订段
+   ============================================================ */
+
+/* ---- 顶部导航：缓解拥挤（加大呼吸感） ---- */
+html[data-lsb-skin="v2"] .forum-nav a,
+html[data-lsb-skin="v2"] .forum-nav button {
+  padding: 6px 16px !important;
+  margin: 0 5px !important;
+  font-size: 13.5px !important;
+}
+html[data-lsb-skin="v2"] .bar-left { gap: 10px !important; }
+
+/* ---- 左侧版块导航：数字徽章不再挤压 ---- */
+html[data-lsb-skin="v2"] .forum-enhancements-left-navigation a {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 6px 12px !important;
+}
+html[data-lsb-skin="v2"] .forum-enhancements-left-count {
+  margin-left: auto !important;
+  padding: 1px 9px !important;
+  min-width: 26px !important;
+  text-align: center !important;
+  font-size: 11px !important;
+  line-height: 1.6 !important;
+  flex-shrink: 0 !important;
+}
+
+/* ---- 版块徽章【错误地方】：从"重底色"改为描边胶囊，告别挤卡 ---- */
+html[data-lsb-skin="v2"] .post-forum-badge {
+  display: inline-block !important;
+  background: transparent !important;
+  color: var(--lsb-sesame) !important;
+  border: 1.5px solid var(--lsb-sesame) !important;
+  border-radius: 999px !important;
+  padding: 1px 11px !important;
+  margin-right: 6px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: .04em !important;
+  line-height: 1.7 !important;
+}
+html[data-lsb-skin="v2"] .post-forum-badge:hover {
+  background: var(--lsb-sesame) !important;
+  color: #fff !important;
+}
+
+/* ---- 帖子 meta 行间距 ---- */
+html[data-lsb-skin="v2"] .post-meta { gap: 10px !important; }
+html[data-lsb-skin="v2"] .post-meta > span { margin-right: 4px; }
+
+/* ---- 称号/标签：糖果贴纸（按文本哈希色相 --lsb-h） ---- */
+html[data-lsb-skin="v2"] .node-list-tags a,
+html[data-lsb-skin="v2"] .node-topic-tags a,
+html[data-lsb-skin="v2"] .node-topic-tag {
+  display: inline-block;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  padding: 2px 12px !important;
+  margin: 0 5px 5px 0 !important;
+  border-radius: 999px !important;
+  background: hsl(var(--lsb-h, 30) 80% 90%) !important;
+  border: 1.5px solid hsl(var(--lsb-h, 30) 55% 62%) !important;
+  color: hsl(var(--lsb-h, 30) 65% 30%) !important;
+  box-shadow: 0 2px 0 hsl(var(--lsb-h, 30) 55% 62% / .4);
+  transition: transform .16s cubic-bezier(.16,1,.3,1);
+}
+html[data-lsb-skin="v2"] .node-list-tags a:hover,
+html[data-lsb-skin="v2"] .node-topic-tags a:hover,
+html[data-lsb-skin="v2"] .node-topic-tag:hover {
+  transform: rotate(-3deg) scale(1.07);
+}
+
+/* ---- 红包类型差异化配色（讨论=番茄红 随机=烤橙 固定=芝麻金 已参与=葱花绿 已结束=浅棕） ---- */
+html[data-lsb-skin="v2"] .red-packet-title-status {
+  font-family: var(--lsb-display) !important;
+  color: #fff !important;
+  border: 2px solid var(--lsb-crust) !important;
+  border-radius: 999px !important;
+}
+html[data-lsb-skin="v2"] .red-packet-title-status.is-discussion { background: #e05252 !important; }
+html[data-lsb-skin="v2"] .red-packet-title-status.is-random { background: var(--lsb-toast) !important; }
+html[data-lsb-skin="v2"] .red-packet-title-status.is-fixed { background: var(--lsb-sesame) !important; }
+html[data-lsb-skin="v2"] .red-packet-title-status.is-participated { background: var(--lsb-leaf) !important; }
+html[data-lsb-skin="v2"] .red-packet-title-status.is-ended {
+  background: var(--lsb-crust-soft) !important;
+  color: var(--lsb-cream) !important;
+  border-style: dashed !important;
+}
+
+/* ---- 回复编辑器全面接管 ---- */
+html[data-lsb-skin="v2"] [class*="editor"]:not(.nb-editor-title-guard):not(.post-title-row),
+html[data-lsb-skin="v2"] [class*="reply"]:not(.reply-pin-pinned),
+html[data-lsb-skin="v2"] [class*="composer"],
+html[data-lsb-skin="v2"] .notify-form {
+  background: var(--lsb-card) !important;
+  color: var(--lsb-crust) !important;
+  border-color: var(--lsb-crust) !important;
+}
+html[data-lsb-skin="v2"] [class*="editor"] textarea,
+html[data-lsb-skin="v2"] [class*="editor"] [contenteditable],
+html[data-lsb-skin="v2"] [class*="editor"] input,
+html[data-lsb-skin="v2"] [class*="reply"] textarea,
+html[data-lsb-skin="v2"] [class*="reply"] [contenteditable],
+html[data-lsb-skin="v2"] .app-experience-replybar textarea,
+html[data-lsb-skin="v2"] .app-experience-replybar [contenteditable] {
+  background: var(--lsb-cream) !important;
+  color: var(--lsb-crust) !important;
+  border: 1.5px solid var(--lsb-border) !important;
+  border-radius: 12px !important;
+  caret-color: var(--lsb-toast) !important;
+}
+html[data-lsb-skin="v2"] [class*="editor"] button,
+html[data-lsb-skin="v2"] [class*="editor"] [class*="toolbar"] *,
+html[data-lsb-skin="v2"] [class*="reply"] button {
+  color: var(--lsb-crust-soft) !important;
+  background: transparent !important;
+}
+html[data-lsb-skin="v2"] [class*="editor"] button:hover,
+html[data-lsb-skin="v2"] [class*="reply"] button:hover { color: var(--lsb-toast) !important; }
+html[data-lsb-skin="v2"] [class*="editor"] .btn-primary,
+html[data-lsb-skin="v2"] [class*="reply"] .btn-primary {
+  background: var(--lsb-toast) !important; color: #fff !important;
+}
+
+/* ============================================================
+   v1.3 修订段：称号分等 + 截断修复
+   ============================================================ */
+
+/* ---- 尊贵金称号（真·富可敌国 等高等级身份）：金箔贴纸 ---- */
+html[data-lsb-skin="v2"] .node-list-tags a[data-lsb-tier="royal"],
+html[data-lsb-skin="v2"] .node-topic-tags a[data-lsb-tier="royal"],
+html[data-lsb-skin="v2"] .node-topic-tag[data-lsb-tier="royal"] {
+  background: #f6c945 !important;
+  border: 2px solid var(--lsb-crust) !important;
+  color: #5a3a10 !important;
+  font-weight: 700 !important;
+  box-shadow: 0 3px 0 var(--lsb-crust) !important;
+  padding: 2px 13px !important;
+}
+html[data-lsb-skin="v2"] .node-list-tags a[data-lsb-tier="royal"]::before,
+html[data-lsb-skin="v2"] .node-topic-tags a[data-lsb-tier="royal"]::before,
+html[data-lsb-skin="v2"] .node-topic-tag[data-lsb-tier="royal"]::before {
+  content: "✦ ";
+  color: #8a5a00;
+}
+html[data-lsb-skin="v2"] .node-list-tags a[data-lsb-tier="royal"]:hover,
+html[data-lsb-skin="v2"] .node-topic-tags a[data-lsb-tier="royal"]:hover,
+html[data-lsb-skin="v2"] .node-topic-tag[data-lsb-tier="royal"]:hover { transform: rotate(-3deg) scale(1.1); }
+
+/* ---- 顶部导航：文字完整显示（修复"用户榜单"被裁切） ---- */
+html[data-lsb-skin="v2"] .forum-nav a,
+html[data-lsb-skin="v2"] .forum-nav button {
+  white-space: nowrap !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: 32px !important;
+  line-height: 1.6 !important;
+  flex-shrink: 0 !important;
+}
+html[data-lsb-skin="v2"] .forum-nav,
+html[data-lsb-skin="v2"] .bar-left { overflow: visible !important; flex-wrap: wrap !important; }
+
+/* ---- 左侧版块导航：名称完整显示（修复"错…"省略号） ---- */
+html[data-lsb-skin="v2"] .forum-enhancements-left-name,
+html[data-lsb-skin="v2"] .forum-enhancements-left-navigation a,
+html[data-lsb-skin="v2"] .forum-enhancements-left-fixed {
+  white-space: nowrap !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  max-width: none !important;
+}
+html[data-lsb-skin="v2"] .forum-enhancements-left-name { flex-shrink: 0 !important; }
+html[data-lsb-skin="v2"] .forum-enhancements-left-fixed { width: auto !important; min-width: 150px !important; }
+html[data-lsb-skin="v2"] .forum-enhancements-left-navigation a {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+/* ============================================================
+   v1.4 修订段：真正的称号系统（.gacha-title-badge[data-lsb-ur]）炫酷化
+   ============================================================ */
+
+/* 称号徽章本体：糖果贴纸化（沿用站点每称号专属配色） */
+html[data-lsb-skin="v2"] .gacha-title-badge[data-lsb-ur] {
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  padding: 2px 13px !important;
+  border-radius: 999px !important;
+  border: 1.5px solid var(--gacha-border) !important;
+  background: var(--gacha-bg) !important;
+  color: var(--gacha-color) !important;
+  box-shadow: 0 2px 0 var(--gacha-border) !important;
+  transition: transform .16s cubic-bezier(.16,1,.3,1);
+}
+html[data-lsb-skin="v2"] .gacha-title-badge[data-lsb-ur]:hover {
+  transform: rotate(-3deg) scale(1.06);
+  filter: none !important;
+  box-shadow: 0 3px 0 var(--gacha-border) !important;
+}
+/* 稀有度小牌 */
+html[data-lsb-skin="v2"] .gacha-title-rarity {
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  padding: 0 8px !important;
+  border-radius: 999px !important;
+  border: 1.5px solid var(--gacha-border) !important;
+  background: transparent !important;
+  color: var(--gacha-color) !important;
+}
+/* UR 至尊称号：金箔质感 + ✦ 前缀 + 摇晃强调 */
+html[data-lsb-skin="v2"] :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur] {
+  border-width: 2px !important;
+  background: linear-gradient(100deg, var(--gacha-bg), rgba(246, 201, 69, .55) 130%) !important;
+  box-shadow: 0 3px 0 var(--gacha-border) !important;
+  padding: 2px 15px !important;
+}
+html[data-lsb-skin="v2"] :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur] .gacha-title-name::before {
+  content: "✦ ";
+  color: var(--gacha-color);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-lsb-skin="v2"] :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur] {
+    animation: lsbWob 3s ease-in-out infinite;
+  }
+}
+@keyframes lsbWob {
+  0%, 100% { transform: rotate(0); }
+  8% { transform: rotate(-3deg) scale(1.05); }
+  16% { transform: rotate(2deg); }
+  24% { transform: rotate(0); }
+}
+
+/* 详情页楼内 / 用户名片弹层中的称号同步生效 */
+html[data-lsb-skin="v2"] .topic-post-list .post-entry .post-head .gacha-title-post-badge[data-lsb-ur] {
+  border: 1.5px solid var(--gacha-border) !important;
+  border-radius: 999px !important;
+  padding: 2px 13px !important;
+  background: var(--gacha-bg) !important;
+  box-shadow: 0 2px 0 var(--gacha-border) !important;
+}
+html[data-lsb-skin="v2"] .bio-card-pop .bio-card-badges .gacha-title-post-badge[data-lsb-ur] {
+  border-radius: 999px !important;
+}
+
+/* ============================================================
+   v1.5 修订段：布局三连修
+   ① 顶栏自定义胶囊不再裁切（站点 JS 写死 width:66px + overflow:hidden）
+   ② 左侧导航定宽收敛，不再压盖主内容头像列
+   ③ 称号徽章紧凑化（限宽省略 + 去摇晃 + 匀称高度）
+   ============================================================ */
+
+/* ---- ① 顶栏自定义导航（用户榜单/邀请中心/称号中心/节点中心/应用接入/烧饼商店） ---- */
+html[data-lsb-skin="v2"] .bar-left-actions .forum-enhancements-top-menu {
+  overflow: visible !important;
+  flex-wrap: nowrap !important;
+  margin-left: 6px !important; /* 与品牌招牌拉开呼吸间距 */
+}
+html[data-lsb-skin="v2"] .bar-left-actions .forum-enhancements-top-menu .forum-enhancements-custom-top-link {
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  flex-shrink: 0 !important;
+  font-size: 12.5px !important;
+  line-height: 1.5 !important;
+  padding: 3px 11px !important;
+  margin: 0 2px !important;
+}
+
+/* ---- ② 左侧版块导航：定宽 152px，行内名字省略兜底，计数徽章收紧 ----
+   站点在 ≤1440px 视口自动隐藏左栏；1441–1490px 窗口是压盖危险区。
+   152px 定宽 + left 12px = 右缘 164px + 4px 阴影 < 危险区 post-list 起点 177px，
+   全视口段留出安全间隙，彻底告别压盖；内部预算保证 4 字名 + 6 位计数完整显示。 */
+html[data-lsb-skin="v2"] .forum-enhancements-left-fixed {
+  width: 152px !important;
+  min-width: 152px !important;
+  max-width: 152px !important;
+  overflow: hidden !important;
+}
+html[data-lsb-skin="v2"] .forum-enhancements-left-fixed .card,
+html[data-lsb-skin="v2"] .forum-enhancements-left-fixed .sidebar-card {
+  padding: 6px !important;
+  border-radius: 14px !important;
+}
+html[data-lsb-skin="v2"] .forum-enhancements-left-navigation .forum-enhancements-left-navigation-item,
+html[data-lsb-skin="v2"] .forum-enhancements-left-navigation a {
+  font-size: 12px !important;
+  padding: 4px 8px !important;
+  gap: 5px !important;
+}
+/* 名字：4 字完整显示；极端长名省略兜底（覆盖 v1.3 的 flex-shrink:0 + overflow:visible） */
+html[data-lsb-skin="v2"] .forum-enhancements-left-navigation .forum-enhancements-left-name {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+html[data-lsb-skin="v2"] .forum-enhancements-left-navigation .forum-enhancements-left-count {
+  flex-shrink: 0 !important;
+  min-width: 0 !important;
+  padding: 0 6px !important;
+  font-size: 10px !important;
+  line-height: 1.9 !important;
+}
+
+/* ---- ③ 称号徽章紧凑化 ---- */
+html[data-lsb-skin="v2"] .gacha-title-badge[data-lsb-ur],
+html[data-lsb-skin="v2"] .gacha-title-post-badge[data-lsb-ur] {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  max-width: 176px !important;
+  height: auto !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  line-height: 1.5 !important;
+  padding: 1.5px 10px !important;
+  border-radius: 9px !important;
+  border: 1.5px solid var(--gacha-border) !important;
+  background: var(--gacha-bg) !important;
+  color: var(--gacha-color) !important;
+  box-shadow: none !important;
+  vertical-align: middle !important;
+  white-space: nowrap !important;
+}
+/* 称号名超长省略（hover 仍有 aria-label / title 全文） */
+html[data-lsb-skin="v2"] .gacha-title-badge[data-lsb-ur] .gacha-title-name {
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  flex-shrink: 1 !important;
+  min-width: 0 !important;
+}
+/* 稀有度小牌：内嵌紧凑 */
+html[data-lsb-skin="v2"] .gacha-title-badge[data-lsb-ur] .gacha-title-rarity {
+  flex-shrink: 0 !important;
+  font-size: 10px !important;
+  line-height: 1.6 !important;
+  padding: 0 6px !important;
+  border-radius: 6px !important;
+  border: 0 !important;
+  background: var(--gacha-serial-bg, transparent) !important;
+}
+/* UR 称号：保留金箔描边与 ✦ 前缀，去掉摇晃动画（信息行内不乱晃） */
+html[data-lsb-skin="v2"] :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur] {
+  border-width: 1.5px !important;
+  border-color: var(--gacha-border) !important;
+  background: linear-gradient(100deg, var(--gacha-bg), rgba(246, 201, 69, .5) 130%) !important;
+  padding: 1.5px 11px !important;
+}
+html[data-lsb-skin="v2"] :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur] .gacha-title-name::before {
+  content: "✦ ";
+  color: var(--gacha-color);
+}
+html[data-lsb-skin="v2"] .gacha-title-badge[data-lsb-ur]:hover {
+  transform: none !important;
+  background: var(--gacha-bg-hover, var(--gacha-bg)) !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-lsb-skin="v2"] :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur] { animation: none !important; }
+}
+/* 楼层/名片弹层内的称号覆盖 v1.4 的旧胶囊样式，与列表内完全一致 */
+html[data-lsb-skin="v2"] .topic-post-list .post-entry .post-head .gacha-title-post-badge[data-lsb-ur] {
+  border-radius: 9px !important;
+  padding: 1.5px 10px !important;
+  box-shadow: none !important;
+}
+html[data-lsb-skin="v2"] .bio-card-pop .bio-card-badges .gacha-title-post-badge[data-lsb-ur] {
+  border-radius: 9px !important;
+}
+
+/* ---- 侧栏卡片排版统一（站务公告 / 之星卡片呼吸感） ---- */
+html[data-lsb-skin="v2"] .quick-card { padding: 12px 14px !important; }
+html[data-lsb-skin="v2"] .quick-title {
+  font-size: 15px !important;
+  letter-spacing: .02em !important;
+  margin-bottom: 8px !important;
+  display: inline-block !important;
+}
+html[data-lsb-skin="v2"] .quick-links a { line-height: 1.9 !important; }
+
+/* ============================================================
+   v1.6 修订段：详情页楼层重排 + 票券边框美化 + 顶栏去冗余
+   ============================================================ */
+
+/* ---- ① 楼层卡片：舒展内距（修复正文贴边）+ 票券内衬虚线 ---- */
+html[data-lsb-skin="v2"] .post-entry {
+  position: relative !important;
+  padding: 16px 20px 14px !important;
+  gap: 12px !important;
+  margin-bottom: 16px !important;
+}
+/* 烧饼票券打孔线：卡片内 5px 处一圈细虚线，层次立现 */
+html[data-lsb-skin="v2"] .post-entry::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1.5px dashed rgba(62, 42, 30, .16);
+  border-radius: 11px;
+  pointer-events: none;
+}
+
+/* ---- ② 楼层头部：名字/徽章/操作区一行对齐，间距统一 ---- */
+html[data-lsb-skin="v2"] .post-entry .post-head { margin: 0 !important; padding: 0 !important; }
+html[data-lsb-skin="v2"] .post-entry .post-info {
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 6px 8px !important;
+  min-width: 0 !important;
+}
+html[data-lsb-skin="v2"] .post-entry .post-title.post-author { font-size: 14.5px !important; line-height: 1.4 !important; }
+/* UID / 用户组 / 楼主小徽章统一尺寸 */
+html[data-lsb-skin="v2"] .post-entry .user-uid-badge,
+html[data-lsb-skin="v2"] .post-entry .user-uid-badge-group,
+html[data-lsb-skin="v2"] .post-entry .topic-op-badge { font-size: 11px !important; line-height: 1.6 !important; }
+
+/* 操作区（打赏/回复/赞/楼层号）：右对齐留出内距，元素间距放开 */
+html[data-lsb-skin="v2"] .post-entry .post-ops {
+  gap: 6px !important;
+  margin-left: auto !important;
+  flex-shrink: 0 !important;
+}
+html[data-lsb-skin="v2"] .post-entry .post-ops .icon-action {
+  border-radius: 999px !important;
+  padding: 2px 8px !important;
+  transition: background .15s ease-out;
+}
+html[data-lsb-skin="v2"] .post-entry .post-ops .icon-action:hover {
+  background: rgba(249, 115, 22, .14) !important;
+}
+
+/* ---- ③ 嵌套回复：轻量化，与主楼形成清晰层级 ----
+   站点给嵌套回复打 inline margin-left 缩进，借此识别：
+   虚线边框 + 奶油底 + 无下沉阴影，视觉上明确"这是楼中楼" */
+html[data-lsb-skin="v2"] .post-entry[style*="margin-left"],
+html[data-lsb-skin="v2"] .post-entry[style*="margin-left" i] {
+  background: var(--lsb-cream) !important;
+  border-style: dashed !important;
+  box-shadow: none !important;
+}
+/* 回复引用行（回复 #N / @某人） */
+html[data-lsb-skin="v2"] .post-entry .post-meta {
+  font-size: 12px !important;
+  color: var(--lsb-crust-soft) !important;
+  gap: 8px !important;
+  line-height: 1.7 !important;
+}
+
+/* ---- ④ 正文行距微调（配合新内距） ---- */
+html[data-lsb-skin="v2"] .post-entry .post-content { line-height: 1.9; }
+html[data-lsb-skin="v2"] .post-entry .post-signature-content { margin-top: 10px !important; padding-top: 8px !important; }
+
+/* ---- ⑤ 顶栏：桌面隐藏冗余 "LINUX SB" 副牌 ----
+   桌面端 brand-full 已完整展示品牌，brand-mobile 与其并列显示
+   且挤占「用户榜单」胶囊空间；移动端 (<768px) 保留站点原行为 */
+@media (min-width: 768px) {
+  html[data-lsb-skin="v2"] .brand-mobile { display: none !important; }
+}
+
+/* ============================================================
+   v1.7 修订段：UR 称号专属（非必要不抽奖 / 秩序破坏神 /
+   真·富可敌国 / 秩序守护神 四枚，站点按 .gacha-title-ur 打标）
+   - 左侧图标封蜡章：站点自带 .gacha-title-icon 落位 20px 圆章
+   - 旋转流光描边：@property 注册角度变量 + conic-gradient 双层背景，
+     GPU 合成层动画，不触发布局；颜色全部取称号专属 --gacha-* 变量
+   - 辉光呼吸叠加；fx-off / prefers-reduced-motion 自动降级为静态金环
+   - 其他称号（普通/金）不命中本段任何规则，保持 v1.5 形态
+   ============================================================ */
+@property --lsb-ur-a {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+html[data-lsb-skin="v2"] :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur] {
+  border: 1.5px solid transparent !important;
+  border-radius: 999px !important;
+  padding: 2px 11px 2px 4px !important;
+  /* v1.9.11：站点用幼圆+伪粗体（无真粗体字面），12px 下笔画少的字（可）
+     细而发虚、笔画多的字糊成团，整枚像"模糊"。换有真粗体字面的雅黑，
+     所有字符笔画均匀实心、小字号清晰 */
+  font-family: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif !important;
+  background:
+    linear-gradient(var(--gacha-bg), var(--gacha-bg)) padding-box,
+    conic-gradient(from var(--lsb-ur-a),
+      var(--gacha-border) 0deg,
+      var(--gacha-color, #ffb000) 70deg,
+      var(--gacha-border) 150deg,
+      var(--lsb-ur-accent, rgba(255, 176, 0, .35)) 230deg,
+      var(--gacha-border) 300deg,
+      var(--gacha-border) 360deg) border-box !important;
+}
+html[data-lsb-skin="v2"] :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur] .gacha-title-name::before {
+  content: none !important;
+}
+/* 左侧图标：封蜡章 */
+html[data-lsb-skin="v2"] :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur] .gacha-title-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 20px !important;
+  height: 20px !important;
+  flex-shrink: 0 !important;
+  border-radius: 50% !important;
+  font-size: 12px !important;
+  line-height: 1 !important;
+  background: var(--gacha-serial-bg, rgba(255, 255, 255, .74)) !important;
+  border: 1.5px solid var(--gacha-border) !important;
+}
+/* 编号章与图标同款式呼应 */
+html[data-lsb-skin="v2"] :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur] .gacha-title-rarity {
+  border-radius: 6px !important;
+}
+/* v1.9.8：徽章本体不再旋转/呼吸（含文字的层保持静态防模糊），
+   流光环改为静态多彩锥形渐变（0-360 全色相铺满，无需旋转）；
+   动感由粒子环(::before)/光带(::after)/图标浮动承担 */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-lsb-skin="v2"] :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur] {
+    animation: none !important;
+    /* v1.9.9：位图化诱因一并清除（缩放容器内整枚徽章发糊的防御） */
+    will-change: auto !important;
+    filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+html.fx-off :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur],
+html.fx-off :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur] .gacha-title-name::before {
+  animation: none !important;
+}
+@keyframes lsbUrSpin {
+  to { --lsb-ur-a: 360deg; }
+}
+@keyframes lsbUrGlow {
+  0%, 100% { box-shadow: 0 0 4px var(--gacha-shadow); }
+  50% { box-shadow: 0 0 11px var(--gacha-shadow); }
+}
+
+/* ============================================================
+   v1.8 修订段 ①：图片灯箱还原真实色彩
+   v1.8.5 按用户反馈调整：点击图片后背景不要变色——
+   幕布改为纯中性黑（零色偏），不再用深棕暖调；
+   图底保持透明、亮度保持原图，色彩 100% 不受皮肤影响。
+   ============================================================ */
+html[data-lsb-skin="v2"] .image-lightbox-overlay {
+  background: rgba(0, 0, 0, .72) !important;
+}
+html[data-lsb-skin="v2"] .image-lightbox-image {
+  background: transparent !important;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, .6) !important;
+}
+/* 站点暗色模式的位图减光不进灯箱：点开看的就是原图 */
+html[data-lsb-skin="v2"] .image-lightbox-overlay .image-lightbox-image {
+  filter: brightness(1) saturate(1) !important;
+}
+/* 灯箱关闭按钮/翻页钮保持甜品件外观，但不再用票券阴影 */
+html[data-lsb-skin="v2"] .image-lightbox-overlay .image-lightbox-close,
+html[data-lsb-skin="v2"] .image-lightbox-overlay .image-lightbox-nav,
+html[data-lsb-skin="v2"] .image-lightbox-overlay .image-lightbox-reset {
+  box-shadow: none !important;
+}
+
+/* ============================================================
+   v1.8 修订段 ②：四枚 UR 称号重设计（最高等级专属）
+   非必要不抽奖 / 秩序破坏神 / 真·富可敌国 / 秩序守护神
+   - 图标：生图徽章（AI 生成的圆形成就章，去底透明化，60KB 级 PNG），
+     由 skin.js 注入 <img> 并打 data-lsb-ur 毡标
+   - 逐称号专属配色：紫／绯红／金／宝蓝，接管 --gacha-* 变量，
+     流光描边、辉光、光带扫过全部跟随各自色系
+   - 尊贵感细节：光带扫过 + 图标悬浮辉光 + 轻微呼吸缩放
+   - fx-off / prefers-reduced-motion：全部降级为静态高配徽章
+   - 楼层/名片弹层的 .gacha-title-post-badge[data-lsb-ur].gacha-title-ur 同步生效
+   ============================================================ */
+
+/* ---- 逐称号专属配色（v1.8.1 重调：黑 / 红 / 绿 / 紫）
+   同时接管流光环 accent、粒子彗星环与图标辉光 ---- */
+html[data-lsb-skin="v2"] :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur="no-lottery"] {
+  --gacha-bg: #f3ecff;
+  --gacha-bg-hover: #ece1ff;
+  --gacha-border: #8b5cf6;
+  --gacha-color: #4c1d95;
+  --gacha-shadow: rgba(139, 92, 246, .5);
+  --gacha-serial-bg: rgba(139, 92, 246, .16);
+  --lsb-ur-accent: rgba(196, 132, 252, .6);
+  --lsb-ur-glow: rgba(139, 92, 246, .85);
+  --lsb-ur-ring: #a675f8;
+  --lsb-ur-ring-soft: rgba(139, 92, 246, .4);
+}
+html[data-lsb-skin="v2"] :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur="order-breaker"] {
+  /* 暗夜黑 + 猩红辉光：黑底浅字，WCAG 对比充足 */
+  --gacha-bg: #191114;
+  --gacha-bg-hover: #221820;
+  --gacha-border: #d43a2a;
+  --gacha-color: #ffd7cf;
+  --gacha-shadow: rgba(212, 58, 42, .55);
+  --gacha-serial-bg: rgba(255, 255, 255, .08);
+  --lsb-ur-accent: rgba(255, 90, 60, .65);
+  --lsb-ur-glow: rgba(255, 84, 56, .9);
+  --lsb-ur-ring: #ff5a3c;
+  --lsb-ur-ring-soft: rgba(212, 58, 42, .45);
+}
+html[data-lsb-skin="v2"] :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur="rich-nation"] {
+  /* 正红 + 鎏金：v1.8.9 字体改近黑（用户反馈红字看不清），红底黑字对比拉满 */
+  --gacha-bg: #ffe3dd;
+  --gacha-bg-hover: #ffd7cf;
+  --gacha-border: #c82320;
+  --gacha-color: #1f0e0c;
+  --gacha-shadow: rgba(200, 35, 32, .55);
+  --gacha-serial-bg: rgba(200, 35, 32, .14);
+  --lsb-ur-accent: rgba(255, 196, 64, .8);
+  --lsb-ur-glow: rgba(200, 35, 32, .85);
+  --lsb-ur-ring: #ffb44d;
+  --lsb-ur-ring-soft: rgba(200, 35, 32, .4);
+}
+html[data-lsb-skin="v2"] :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur="order-guardian"] {
+  /* 翡翠圣绿 */
+  --gacha-bg: #e1f6ea;
+  --gacha-bg-hover: #d2f0de;
+  --gacha-border: #1f9e5e;
+  --gacha-color: #0b4227;
+  --gacha-shadow: rgba(31, 158, 94, .5);
+  --gacha-serial-bg: rgba(31, 158, 94, .16);
+  --lsb-ur-accent: rgba(110, 231, 168, .75);
+  --lsb-ur-glow: rgba(31, 158, 94, .85);
+  --lsb-ur-ring: #55e39a;
+  --lsb-ur-ring-soft: rgba(31, 158, 94, .4);
+}
+
+/* ---- v1.8.8：帖内楼层徽章被站点 CSS 用 color 覆盖成黑字 → 强制逐称号字色 ---- */
+html[data-lsb-skin="v2"] :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur] {
+  color: var(--gacha-color) !important;
+  text-shadow: none !important;
+}
+html[data-lsb-skin="v2"] :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur] .gacha-title-name,
+html[data-lsb-skin="v2"] :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur] .gacha-title-rarity {
+  color: inherit !important;
+}
+
+/* ---- 图标章：生图徽章本体（替代封蜡圆章） ----
+   v1.8.4 关键修复：站点会在 .gacha-title-icon::before 上渲染
+   原生图标字符，直接叠在生图徽章上面——这就是"实际显示不是
+   按图片显示"的根因。这里统一清空站点伪元素，仅非必要不抽奖
+   的封印环（同样走这两个伪元素、 specificity 更高）不受影响。 */
+html[data-lsb-skin="v2"] :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur] .gacha-title-icon::before,
+html[data-lsb-skin="v2"] :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur] .gacha-title-icon::after {
+  content: none !important;
+}
+html[data-lsb-skin="v2"] :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur] .gacha-title-icon {
+  width: 22px !important;
+  height: 22px !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 50% !important;
+  overflow: visible !important;
+}
+html[data-lsb-skin="v2"] :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur] .gacha-title-icon img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: contain !important;
+  filter: drop-shadow(0 0 3px var(--lsb-ur-glow, rgba(255, 176, 0, .8))) !important;
+  animation: lsbUrFloat 3.2s ease-in-out infinite;
+}
+@keyframes lsbUrFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1px) scale(1.06); }
+}
+
+/* ---- 尊贵光带：每 3.6s 一道斜向高光扫过徽章 ----
+   v1.9.8：呼吸辉光(lsbUrGlow)随徽章动画一并移除（合成层模糊根因），
+   改为静态柔光 box-shadow，高级感不丢、文字层不再被栅格化拉伸 */
+html[data-lsb-skin="v2"] :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur] {
+  position: relative !important;
+  overflow: hidden !important;
+  box-shadow: 0 0 6px var(--gacha-shadow, rgba(255, 176, 0, .4)) !important;
+}
+html[data-lsb-skin="v2"] :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur]::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 45%;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, .5), transparent);
+  transform: skewX(-18deg);
+  animation: lsbUrSheen 3.6s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes lsbUrSheen {
+  0%, 55% { left: -60%; }
+  100% { left: 135%; }
+}
+
+/* ---- v1.8.1 渐进式粒子彗星环 ----
+   独立于内层 3s 流光环，::before 以 4.5s 反向错速旋转；
+   三颗带拖尾的光粒（渐隐段即彗尾）沿边框流动，颜色逐称号专属。
+   mask xor 技法只留边框带，不遮内容。 */
+html[data-lsb-skin="v2"] :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2.5px;
+  background: conic-gradient(from var(--lsb-ur-b, 0deg),
+    var(--lsb-ur-ring, #ffb000) 0deg,
+    transparent 26deg,
+    transparent 95deg,
+    var(--lsb-ur-ring-soft, rgba(255, 176, 0, .4)) 112deg,
+    transparent 138deg,
+    transparent 205deg,
+    var(--lsb-ur-ring, #ffb000) 222deg,
+    transparent 246deg,
+    transparent 295deg,
+    var(--lsb-ur-ring-soft, rgba(255, 176, 0, .4)) 312deg,
+    transparent 336deg) border-box;
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  animation: lsbUrOrbit 4.5s linear infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+@property --lsb-ur-b {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes lsbUrOrbit {
+  to { --lsb-ur-b: -360deg; }
+}
+
+/* ---- v1.8.3 逐称号专属动态（炫酷升级版，全部避开文字区） ----
+   - 非必要不抽奖：图标外"封印环"（虚线环正转 + 弧光逆转 + 追尾）＋ 边框迸溅星火
+   - 真·富可敌国：金流边框带（液态金箔流光）＋ 两颗四芒金星贴边对向飞驰
+   - 秩序守护神：圣光射线环旋转 ＋ 双道护盾波由外向内收敛
+   - 秩序破坏神：黑色闪电多段斩击（放电描绘 + 叉状分支 + 三点位跳闪） */
+html[data-lsb-skin="v2"] :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur] .lsb-ur-decor {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* ===== 非必要不抽奖：封印环 + 迸溅星火 ===== */
+/* 图标外圈：虚线封印环正转，弧光逆向追 */
+html[data-lsb-skin="v2"] :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur="no-lottery"] .gacha-title-icon {
+  position: relative !important;
+}
+html[data-lsb-skin="v2"] :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur="no-lottery"] .gacha-title-icon::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--lsb-ur-ring, #a675f8);
+  animation: lsbUrSeal 2.4s linear infinite;
+  pointer-events: none;
+}
+html[data-lsb-skin="v2"] :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur="no-lottery"] .gacha-title-icon::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1.5px solid transparent;
+  border-top-color: var(--lsb-ur-ring, #a675f8);
+  border-right-color: var(--lsb-ur-ring-soft, rgba(139, 92, 246, .4));
+  filter: drop-shadow(0 0 3px var(--lsb-ur-glow, rgba(139, 92, 246, .85)));
+  animation: lsbUrSealRev 1.5s linear infinite;
+  pointer-events: none;
+}
+@keyframes lsbUrSeal {
+  to { transform: rotate(360deg); }
+}
+@keyframes lsbUrSealRev {
+  to { transform: rotate(-360deg); }
+}
+/* 边框星火：迸溅（旋出即爆散消失，非简单闪烁） */
+html[data-lsb-skin="v2"] :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur="no-lottery"] .lsb-ur-decor::before,
+html[data-lsb-skin="v2"] :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur="no-lottery"] .lsb-ur-decor::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 1.5px;
+  background: linear-gradient(135deg, #d9b8ff, var(--lsb-ur-ring, #a675f8));
+  box-shadow: 0 0 6px var(--lsb-ur-glow, rgba(139, 92, 246, .85));
+  opacity: 0;
+  transform: rotate(45deg) scale(0);
+}
+html[data-lsb-skin="v2"] :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur="no-lottery"] .lsb-ur-decor::before {
+  top: -2.5px;
+  left: 20%;
+  animation: lsbUrSnap 1.9s cubic-bezier(.2, .8, .3, 1) infinite;
+}
+html[data-lsb-skin="v2"] :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur="no-lottery"] .lsb-ur-decor::after {
+  bottom: -2.5px;
+  right: 8%;
+  animation: lsbUrSnap 2.3s cubic-bezier(.2, .8, .3, 1) .95s infinite;
+}
+@keyframes lsbUrSnap {
+  0% { opacity: 0; transform: rotate(0deg) scale(0); }
+  35% { opacity: 1; transform: rotate(70deg) scale(1.25); }
+  55% { opacity: .9; transform: rotate(100deg) scale(.9); }
+  70%, 100% { opacity: 0; transform: rotate(130deg) scale(0); }
+}
+
+/* ===== 真·富可敌国：液态金流 + 四芒星对向飞驰 ===== */
+/* 边框带：金箔液态流光（斜纹金流沿边框移动） */
+html[data-lsb-skin="v2"] :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur="rich-nation"] .lsb-ur-decor {
+  padding: 2.5px;
+  background: repeating-linear-gradient(60deg,
+    transparent 0 7px,
+    rgba(255, 214, 110, .55) 7px 9px,
+    transparent 9px 16px,
+    rgba(255, 179, 77, .35) 16px 17px);
+  background-size: 46px 46px;
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  animation: lsbUrFoil 1.7s linear infinite;
+}
+@keyframes lsbUrFoil {
+  to { background-position: 46px 26px; }
+}
+/* 四芒金星：上边左→右、下边右→左对向飞驰，途中旋转放大 */
+html[data-lsb-skin="v2"] :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur="rich-nation"] .lsb-ur-decor::before,
+html[data-lsb-skin="v2"] :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur="rich-nation"] .lsb-ur-decor::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  top: -2px;
+  background: linear-gradient(135deg, #fff3c4, #ffb347);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  filter: drop-shadow(0 0 3px rgba(255, 200, 90, .95));
+}
+html[data-lsb-skin="v2"] :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur="rich-nation"] .lsb-ur-decor::before {
+  left: -8px;
+  animation: lsbUrFlyR 3s linear infinite;
+}
+html[data-lsb-skin="v2"] :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur="rich-nation"] .lsb-ur-decor::after {
+  bottom: -2px;
+  top: auto;
+  right: -8px;
+  animation: lsbUrFlyL 3.8s linear .7s infinite;
+}
+@keyframes lsbUrFlyR {
+  0% { transform: translateX(0) rotate(0deg) scale(.5); opacity: 0; }
+  8% { opacity: 1; }
+  50% { transform: translateX(105px) rotate(200deg) scale(1.15); opacity: 1; }
+  88% { opacity: .9; }
+  100% { transform: translateX(215px) rotate(420deg) scale(.5); opacity: 0; }
+}
+@keyframes lsbUrFlyL {
+  0% { transform: translateX(0) rotate(0deg) scale(.5); opacity: 0; }
+  8% { opacity: 1; }
+  50% { transform: translateX(-105px) rotate(-200deg) scale(1.15); opacity: 1; }
+  88% { opacity: .9; }
+  100% { transform: translateX(-215px) rotate(-420deg) scale(.5); opacity: 0; }
+}
+
+/* ===== 秩序守护神：圣光射线环 + 双道护盾收敛波 ===== */
+/* 边框带：12 道圣光扇叶旋转（radial 亮度内浅外深，像能量法阵） */
+html[data-lsb-skin="v2"] :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur="order-guardian"] .lsb-ur-decor {
+  padding: 3px;
+  background: repeating-conic-gradient(from var(--lsb-ur-c, 0deg),
+    var(--lsb-ur-ring, #55e39a) 0deg 5deg,
+    transparent 5deg 15deg,
+    var(--lsb-ur-ring-soft, rgba(31, 158, 94, .4)) 15deg 17deg,
+    transparent 17deg 30deg);
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  animation: lsbUrRays 3.2s linear infinite;
+}
+@property --lsb-ur-c { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes lsbUrRays {
+  to { --lsb-ur-c: 360deg; }
+}
+/* 护盾波：两道绿环由外向内收敛（能量被护盾吸收），交错发射 */
+html[data-lsb-skin="v2"] :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur="order-guardian"] .lsb-ur-decor::before,
+html[data-lsb-skin="v2"] :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur="order-guardian"] .lsb-ur-decor::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1.5px solid var(--lsb-ur-ring, #55e39a);
+  box-shadow: 0 0 6px var(--lsb-ur-glow, rgba(31, 158, 94, .85)), inset 0 0 4px var(--lsb-ur-glow, rgba(31, 158, 94, .85));
+  opacity: 0;
+  pointer-events: none;
+}
+html[data-lsb-skin="v2"] :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur="order-guardian"] .lsb-ur-decor::before {
+  animation: lsbUrWave 2.6s cubic-bezier(.3, 0, .2, 1) infinite;
+}
+html[data-lsb-skin="v2"] :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur="order-guardian"] .lsb-ur-decor::after {
+  animation: lsbUrWave 2.6s cubic-bezier(.3, 0, .2, 1) 1.3s infinite;
+}
+@keyframes lsbUrWave {
+  0% { opacity: 0; transform: scale(1.14); }
+  30% { opacity: .95; }
+  70% { opacity: .5; transform: scale(.97); }
+  100% { opacity: 0; transform: scale(.9); }
+}
+
+/* ---- v1.8.4：闪电特效移除（用户反馈）----
+   破坏神保留：粒子彗星环 + 流光描边 + 光带扫过 + 图标辉光 */
+
+/* ---- 降级路径：fx-off / 减少动态偏好 → 静态高配 ---- */
+html.fx-off :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur]::after,
+html.fx-off :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur]::before,
+html.fx-off :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur] .gacha-title-icon img,
+html.fx-off :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur] .lsb-ur-decor {
+  animation: none !important;
+}
+html.fx-off :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur]::before {
+  opacity: .55; /* 静态时留一圈微弱粒子点缀 */
+}
+html.fx-off :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur="no-lottery"] .lsb-ur-decor::before,
+html.fx-off :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur="no-lottery"] .lsb-ur-decor::after {
+  opacity: .5; /* 静态星屑常亮 */
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-lsb-skin="v2"] :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur]::after,
+  html[data-lsb-skin="v2"] :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur]::before,
+  html[data-lsb-skin="v2"] :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur] .gacha-title-icon img,
+  html[data-lsb-skin="v2"] :is(.gacha-title-badge, .gacha-title-post-badge)[data-lsb-ur] .lsb-ur-decor {
+    animation: none !important;
+  }
+}
+
+/* ---------- v1.9.6：广告区容器去压暗 ----------
+   站点暗色模式给 .sidebar-promotions-wrap 整个容器 filter: brightness(.78)，
+   容器级 filter 连带全部子图片变暗，img 层面无法抵消——直接清容器。 */
+html[data-lsb-skin="v2"] :is(.sidebar-promotions-wrap, .sidebar-promotions-card, .sidebar-promotions-slot,
+                             [class*="ads"], [class*="advert"], [class*="promot"]) {
+  filter: none !important;
+}
